@@ -1,9 +1,10 @@
+import csv
 while True :
    text = input("Enter names, separated by commas: ")
    names = text.split(",")
    clean_names = []
    for word in names:
-       if word.strip() != "":
+       if word.strip() != "" and word.strip().title() not in clean_names :
         clean_names.append(word.strip().title())
    if len(clean_names) >= 2:
      break 
@@ -13,11 +14,13 @@ print(clean_names)
 paid = {}
 for name in clean_names:
     while True:
-             try:
-                 money_paid = float(input(f"enter the amount {name} paid :"))
-                 break
-             except ValueError:
-                 print("enter a numeric value")
+            try:
+                money_paid = float(input(f"enter the amount {name} paid :"))
+                if money_paid >= 0:
+                    break
+                print("amount cannot be negative")
+            except ValueError:
+                print("enter a numeric value")
     paid[name] = money_paid
 print(paid)
 total = sum(paid.values())
@@ -34,6 +37,7 @@ for each_name in clean_names:
         print(f"{each_name} owes Rs {-balance:.2f}")
     else:
         print(f"{each_name} is settled")
+
 debtors = []
 creditors = []
 for person,amount in balances.items():
@@ -41,8 +45,7 @@ for person,amount in balances.items():
         debtors.append([person,-amount])
     elif amount > 0:
         creditors.append([person,amount])
-print(creditors)
-print(debtors)
+
 while debtors and creditors:      
     debtor = debtors[0]         
     creditor = creditors[0]
@@ -55,5 +58,12 @@ while debtors and creditors:
         debtors.pop(0)            
     if creditor[1] < 0.01:          
         creditors.pop(0) 
+
+with open("summary.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Name","Paid", "Share","Balance"])
+    for person in clean_names:
+        writer.writerow([person,paid[person],round(share,2),balances[person]])
+print("Saved to summary.csv")
 
     
