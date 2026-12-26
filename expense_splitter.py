@@ -3,11 +3,21 @@ while True :
    names = text.split(",")
    clean_names = []
    for word in names:
-     if word.strip() != "":
+       if word.strip() != "":
         clean_names.append(word.strip().title())
    if len(clean_names) >= 2:
-        break 
+     break 
    else:
-        print("enter atleast 2 values")
+     print("enter atleast 2 values")
 print(clean_names)
+paid = {}
+for name in clean_names:
+    while True:
+             try:
+                 money_paid = float(input(f"enter the amount {name} paid"))
+                 break
+             except ValueError:
+                 print("enter a numeric value")
+    paid[name] = money_paid
+print(paid)
         
