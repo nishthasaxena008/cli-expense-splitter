@@ -23,4 +23,14 @@ print(paid)
 total = sum(paid.values())
 share = total / len(clean_names) 
 print(f"the total amount is {total:.2f} ")
-print(f"shared amount per person is {share:.2f} ")       
+print(f"shared amount per person is {share:.2f} ") 
+balances = {}
+for each_name in clean_names:
+    balance = paid[each_name] - share
+    balances[each_name] = balance
+    if balance > 0 :
+        print(f"{each_name} gets back Rs {balance:.2f}")
+    elif balance < 0 :
+        print(f"{each_name} owes Rs {-balance:.2f}")
+    else:
+        print(f"{each_name} is settled")
