@@ -14,10 +14,13 @@ paid = {}
 for name in clean_names:
     while True:
              try:
-                 money_paid = float(input(f"enter the amount {name} paid"))
+                 money_paid = float(input(f"enter the amount {name} paid :"))
                  break
              except ValueError:
                  print("enter a numeric value")
     paid[name] = money_paid
 print(paid)
-        
+total = sum(paid.values())
+share = total / len(clean_names) 
+print(f"the total amount is {total:.2f} ")
+print(f"shared amount per person is {share:.2f} ")       
